@@ -53,7 +53,6 @@
         if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
             if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
                 window.abortLoading = true;
-                window.location.href = "http://webkitty.arabpixel.net";
             } else {
                 localStorage.setItem("dontHTTPS", "1");
             }

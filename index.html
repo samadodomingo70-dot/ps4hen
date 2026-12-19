@@ -60,7 +60,144 @@
         }
     </script>
 </head>
+<style>
+#ps4-password-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: #080b14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    color: white;
+}
 
+#ps4-password-box {
+    width: 85%;
+    max-width: 380px;
+    padding: 35px 25px;
+    text-align: center;
+    background: #151c2c;
+    border: 1px solid #267cff;
+    border-radius: 15px;
+    box-shadow: 0 0 25px #1264ff55;
+}
+
+#ps4-password-box h2 {
+    color: #3994ff;
+    margin-bottom: 12px;
+}
+
+#ps4-password-input {
+    width: 90%;
+    padding: 13px;
+    margin: 15px 0;
+    border-radius: 7px;
+    border: 1px solid #398aff;
+    background: #080b14;
+    color: white;
+    font-size: 17px;
+    text-align: center;
+}
+
+#ps4-password-button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #147cff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#ps4-password-error {
+    color: #ff5555;
+    margin-top: 12px;
+}
+</style>
+
+<div id="ps4-password-screen">
+    <div id="ps4-password-box">
+
+        <h2>PS4 HOST</h2>
+
+        <p>Welcome to PS4 Exploit Host</p>
+
+        <input
+            type="password"
+            id="ps4-password-input"
+            placeholder="Enter Password"
+        >
+
+        <button id="ps4-password-button">
+            UNLOCK
+        </button>
+
+        <p id="ps4-password-error"></p>
+
+    </div>
+</div>
+
+<script>
+(function () {
+
+    const PASSWORD = "Samad2026";
+    const STORAGE_KEY = "ps4host_access";
+
+    const screen = document.getElementById(
+        "ps4-password-screen"
+    );
+
+    const input = document.getElementById(
+        "ps4-password-input"
+    );
+
+    const button = document.getElementById(
+        "ps4-password-button"
+    );
+
+    const error = document.getElementById(
+        "ps4-password-error"
+    );
+
+    function unlock() {
+        if (input.value === PASSWORD) {
+
+            try {
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    "granted"
+                );
+            } catch (e) {}
+
+            screen.style.display = "none";
+
+        } else {
+            error.textContent = "Incorrect Password!";
+            input.value = "";
+            input.focus();
+        }
+    }
+
+    try {
+        if (localStorage.getItem(STORAGE_KEY) === "granted") {
+            screen.style.display = "none";
+            return;
+        }
+    } catch (e) {}
+
+    button.addEventListener("click", unlock);
+
+    input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+            unlock();
+        }
+    });
+
+})();
+</script>
 <body class="bg-gray-900 text-white">
     <main class="mainContainer">
         <section id="initial-screen" class="relative flex flex-col items-center justify-center min-h-screen p-6 transition-opacity duration-700
